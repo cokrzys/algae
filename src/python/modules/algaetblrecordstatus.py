@@ -27,5 +27,14 @@ class algaeTblRecordStatus(algaeTblBase): # do NOT inherit from algaeTblNamedObj
         self.html_color = None
         self.sort_order = None
         self.description = None
+        
+    def read_row_from_database_with_name(self, db, name, deep_read = False):
+    #------------------------------------------------------------------------------
+        """
+        Read a row from the database with a name.
+        """
+        sql = self.get_sql()
+        sql += u""" WHERE {table}.name = %(name)s""".format(table=self.table_name)
+        return self.read_row_from_database_with_sql(db, sql, {'name': name}, deep_read)
 
     

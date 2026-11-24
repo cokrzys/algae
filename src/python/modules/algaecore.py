@@ -10,6 +10,7 @@
 """
 
 import math
+import random
 
 class algaeCore():
 	
@@ -27,7 +28,15 @@ class algaeCore():
 		"""
 		https://stackoverflow.com/questions/29643352/converting-hex-to-rgb-value-in-python
 		"""
-		return ''.join(hex(x)[2:].zfill(2) for x in rgb)
+		return '#' + ''.join(hex(x)[2:].zfill(2) for x in rgb)
+		
+	@staticmethod
+	def get_random_html_color():
+	#------------------------------------------------------------------------------
+		"""
+		Create a random color.
+		"""
+		return algaeCore.rgb_to_html((random.randrange(256), random.randrange(256), random.randrange(256)))
 	
 	@staticmethod
 	def interpolate(val, minOrig, maxOrig, minNew, maxNew):
