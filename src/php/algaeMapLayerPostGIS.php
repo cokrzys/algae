@@ -1,0 +1,90 @@
+<?php
+
+/**
+
+  algae framework | PostGIS map layer support.
+  
+  @author    Brian Krzys (brian.krzys@rtspatial.com)
+  @copyright (c) 2026 RTSpatial Ltd.
+  @license   SPDX-License-Identifier: MIT
+  @link      https://github.com/cokrzys/algae
+
+*/
+
+class algaeMapLayerPostGIS extends algaeMapLayer
+{	  	
+	
+	public $connection_file;
+	public $sql;
+	
+	/**
+	 * Constructor with basic info.
+	 */
+	public function __construct($title, $wmsName, $zIndex, $srid_fk, $visible = True)
+	// --------------------------------------------------------------------------
+	{
+	  parent::__construct($title, $wmsName, $zIndex, $srid_fk, $visible);
+	}  	
+	
+  /**
+	 * Initialize member variables to default values.
+	 */
+	public function init()
+	// --------------------------------------------------------------------------
+	{
+	  parent::init();
+	  $this->connection_file = null;
+	  $this->sql = '';
+	}
+	
+	/**
+	 * Get an array with the attributes of an object.  For example used to write to JSON
+	 * with json_encode($a, JSON_NUMERIC_CHECK | JSON_PRETTY_PRINT).
+	 */
+	public function getArray()
+	// --------------------------------------------------------------------------
+	{
+	  $a = parent::getArray();
+	  $a['connectionFile'] = $this->connection_file;
+	  $a['sql'] = $this->sql;
+	  return $a;
+	} 	
+	
+	protected function addDataSource($mapFile)
+	// --------------------------------------------------------------------------
+	{
+	  global $app;
+	  
+	  $connection_str = "host=" . $app->config->database_host;
+	  $connection_str .= " port=" . $app->config->database_port;
+	  $connection_str .= " dbname=" . $app->config->app_database;
+	  $connection_str .= " user=" . $app->config->database_username;
+	  $connection_str .= " password=" . $app->config->database_password;
+	  
+	  $this->writeLine($mapFile, 'CONNECTION "' . $connection_str . '"');
+	  $this->writeLine($mapFile, 'CONNECTIONTYPE postgis');
+	  
+    // MapServer cannot handle geography so this converts to geometry and projects to 4326
+    // the two USING clauses are required
+    // DATA "geom FROM (SELECT rowid, name, ST_Transform(geog::geometry, 4326) AS geom FROM data.wine) AS data USING SRID=4326 USING UNIQUE rowid"
+    
+    $this->writeLine($mapFile, 'DATA "geom FROM (' . $this->sql . ') AS data USING SRID=4326 USING UNIQUE rowid"');
+  	    
+	}
+	
+	protected function addStyling($mapFile)
+	// --------------------------------------------------------------------------
+	{
+	  $this->writeLine($mapFile, 'TYPE POINT');
+	  $this->writeLine($mapFile, 'CLASS');
+	  $this->writeLine($mapFile, 'STYLE');
+	  $this->writeLine($mapFile, 'SYMBOL "circle"');
+	  $this->writeLine($mapFile, 'SIZE 6');
+	  $this->writeLine($mapFile, 'COLOR 145 3 3 # dark red');
+	  $this->writeLine($mapFile, 'OUTLINECOLOR 0 0 0 # black');
+	  $this->writeLine($mapFile, 'END # style');
+	  $this->writeLine($mapFile, 'END # class');
+	}
+	
+}
+

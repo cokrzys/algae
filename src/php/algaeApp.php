@@ -59,8 +59,8 @@ class algaeApp
     require_once 'algaeNumericStats.php';
     */
     // require_once 'algaeMapLayerShapefile.php';
-    // require_once 'algaeMapLayerPostGIS.php';
     require_once 'algaeMapLayer.php';
+    require_once 'algaeMapLayerPostGIS.php';
     require_once 'algaeMap.php';
     //
     // ----- database tables
