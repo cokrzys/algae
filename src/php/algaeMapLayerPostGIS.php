@@ -79,8 +79,8 @@ class algaeMapLayerPostGIS extends algaeMapLayer
 	  $this->writeLine($mapFile, 'CLASS');
 	  $this->writeLine($mapFile, 'STYLE');
 	  $this->writeLine($mapFile, 'SYMBOL "circle"');
-	  $this->writeLine($mapFile, 'SIZE 6');
-	  $this->writeLine($mapFile, 'COLOR 145 3 3 # dark red');
+	  $this->writeLine($mapFile, 'SIZE 5');
+	  # $this->writeLine($mapFile, 'COLOR 145 3 3 # dark red');
 	  $this->writeLine($mapFile, 'OUTLINECOLOR 0 0 0 # black');
 	  $this->writeLine($mapFile, 'END # style');
 	  $this->writeLine($mapFile, 'END # class');
