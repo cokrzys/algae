@@ -79,6 +79,7 @@ algaeMap.showMapDialog = function(centerLatId, centerLongId, zoomLevelId) {
   //
   // ----- show map dialog
   //
+  this.addMarker = true;
   algaefw.showDialog(this.mapDialog, 'Map', html, true);
   return this;
 }
