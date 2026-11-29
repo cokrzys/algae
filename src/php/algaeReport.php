@@ -149,15 +149,26 @@ class algaeReport
   }
   
   /**
+   * Get a list of available fields.  Typically read from the fields class,
+   * but can be expanded in a derived class.
+   * @return array Array of field_class objects.
+   */
+  protected function getAvailableFields()
+  // --------------------------------------------------------------------------
+  {
+    $f = new $this->field_class();
+    $filter = " ORDER BY $f->table_name.name";
+    return algaeDB::getArrayOfObjects($this->field_class, array(), $filter);
+  }
+  
+  /**
    * Show the available fields.  Each field is a list item like:
    * <li class="ui-state-default", title="Test field 1 title.">Test Field 1</li>
    */
   protected function showAvailableFields()
   // --------------------------------------------------------------------------
   {
-    $f = new $this->field_class();
-    $filter = " ORDER BY $f->table_name.name";
-    $available_fields = algaeDB::getArrayOfObjects($this->field_class, array(), $filter);
+    $available_fields = $this->getAvailableFields();
     foreach ($available_fields as $field)
     {
       $this->showField($field, False);
