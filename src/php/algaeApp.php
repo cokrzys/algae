@@ -536,12 +536,16 @@ class algaeApp
   public function getDetailString($str, $addSeparatorPrefix = True)
   // --------------------------------------------------------------------------
   {
-    $html = '<span class="detail_text">';
-    if ($addSeparatorPrefix)
+    $html = '';
+    if (strlen($str) > 0)
     {
-      $html .= $this->config->menu_separator;
+      $html = '<span class="detail_text">';
+      if ($addSeparatorPrefix)
+      {
+        $html .= $this->config->menu_separator;
+      }
+      $html .= $str . '</span>';
     }
-    $html .= $str . '</span>';
     return $html;
   }
   
