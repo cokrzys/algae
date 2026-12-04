@@ -261,7 +261,7 @@ class algaeTblNamedObjectBase extends algaeTblBase
         }
         else
         {
-          echo '<p />No data in ', $r->table_name, '.<p />';
+          // echo '<p />No data in ', $r->table_name, '.<p />';
         }
         algaeDB::close($db, $result);
       }

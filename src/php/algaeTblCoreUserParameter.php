@@ -60,8 +60,9 @@ class algaeTblCoreUserParameter extends algaeTblBase
     $o->val = $value;
     if ( (isset($o->val)) && (strlen(strval($o->val)) > 0) )
     {
-      $o->write();
+      return $o->write();
     }
+    return False;
   }
   
 }
