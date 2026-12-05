@@ -22,7 +22,8 @@
   2026.10.04 | ref.process_status updates.
   2026.10.12 | ref.field_type and ref.field updates.
   2026.10.13 | Made core.report a standard named object style table.
-  2026.18.18 | Changed default colors for Active and InActive.
+  2026.10.18 | Changed default colors for Active and InActive.
+  2026.12.05 | Added html_color and application columns to core.standard_query.
 
 */
 
@@ -35,7 +36,7 @@ SET client_min_messages TO WARNING;
 -- function to get the version
 --
 CREATE OR REPLACE FUNCTION algae_app_database_version() RETURNS varchar LANGUAGE SQL AS
-  $$ SELECT CAST('2026.10.13' AS VARCHAR); $$;
+  $$ SELECT CAST('2026.12.05' AS VARCHAR); $$;
 
 --
 -- function to keep the last modified date updated automatically
@@ -391,6 +392,8 @@ CREATE TABLE core.standard_query
   rowid INTEGER PRIMARY KEY DEFAULT nextval('core.standard_query_rowid'),
   record_status_rowid_fk INTEGER NOT NULL REFERENCES ref.record_status DEFAULT algae_active_rowid(),
   name VARCHAR NOT NULL,
+  html_color VARCHAR NOT NULL DEFAULT algae_default_color(),
+  application VARCHAR,
   sql VARCHAR,
   prototype VARCHAR,
   description VARCHAR,

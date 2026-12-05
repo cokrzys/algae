@@ -330,5 +330,25 @@
         "name": "calc_sql"
       }
     ]
+  },
+  {
+    "tableName": "core.standard_query",
+    "parentTableName": "algae.named_object_base",
+    "comment": "Standard queries and support for core.standard_query.",
+    "source": "algae",
+    "phpClass": "algaeTblCoreStandardQuery",
+    "pythonClass": "algaeTblCoreStandardQuery",
+    "columns":
+    [
+      {
+        "name": "sql"
+      },
+      {
+        "name": "application"
+      },
+      {
+        "name": "prototype"
+      }
+    ]
   }
 ]

@@ -49,5 +49,17 @@ UPDATE ref.record_status SET html_color = '#d73027' WHERE name = 'InActive';
 
 CREATE OR REPLACE FUNCTION algae_app_database_version() RETURNS varchar LANGUAGE SQL AS
   $$ SELECT CAST('2026.10.18' AS VARCHAR); $$;
+  
+-- 2026.12.05
+
+ALTER TABLE core.standard_query ADD COLUMN application VARCHAR;
+
+ALTER TABLE core.standard_query ADD COLUMN html_color VARCHAR DEFAULT algae_default_color();
+UPDATE core.standard_query SET html_color = algae_default_color();
+ALTER TABLE core.standard_query ALTER COLUMN html_color SET NOT NULL;
+
+CREATE OR REPLACE FUNCTION algae_app_database_version() RETURNS varchar LANGUAGE SQL AS
+  $$ SELECT CAST('2026.12.05' AS VARCHAR); $$;
+  
 
 

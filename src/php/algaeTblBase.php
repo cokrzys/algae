@@ -35,6 +35,7 @@ class algaeTblBase
   public $browsepage;
   public $itemName;
   public $itemNamePlural;
+  public $showAddLink;
   public $showBrowsePageLink;
   public $debug;
   public $inserted;
@@ -69,6 +70,7 @@ class algaeTblBase
     $this->browsepage = null;
     $this->itemName = 'Object';
     $this->itemNamePlural = null;  // leave null to automatically determine the plural name
+    $this->showAddLink = True;
     $this->showBrowsePageLink = True;
     $this->debug = False;
     $this->inserted = False;

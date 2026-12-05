@@ -156,8 +156,12 @@ class algaeForm
   public static function cleanInput($str)
   // --------------------------------------------------------------------------
   {
+    //
+    // commented out to avoid doubling single quotes
+    //
     // return trim(pg_escape_string(utf8_encode($str)));
-    return trim(pg_escape_string($str));
+    // return trim(pg_escape_string($str));
+    return trim($str);
   }
   
   /**
