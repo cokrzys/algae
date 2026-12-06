@@ -102,6 +102,11 @@ class algaeReport
     }
   }
   
+  protected function readOptionalData($data)
+  // --------------------------------------------------------------------------
+  {
+  }
+  
   /**
    * 
    * { "fields": [ { "rowid": 3 } ], "optionalData": null }
@@ -125,6 +130,7 @@ class algaeReport
           $fields_array[] = $f;
         }
       }
+      $this->readOptionalData($json->optionalData);
     }
     return $fields_array;
   }

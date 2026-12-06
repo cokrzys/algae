@@ -423,6 +423,23 @@ class algaeTblCoreStandardQuery extends algaeTblNamedObjectBase
     exit;
   }
   
+  /**
+   * Get a select control to get standard queries for an application name.
+   * @param string $application Application name, for example 'PlaceSet'.
+   * @param string $id Control id.
+   * @param string $default Default value.
+   * @param boolean $required True/False if required, default False.
+   * @param integer $width Width of control, automatic default which typically ends up too small.
+   * @return string HTML select control.
+   */
+  public static function selectForApplication($application, $id, $default, $required=False, $width=null)
+  // --------------------------------------------------------------------------
+  {
+    $o = new algaeTblCoreStandardQuery();
+    $sql = "SELECT name, rowid FROM $o->table_name WHERE application = '" . $application . "' ORDER BY 1";
+    return algaeForm::selectWithSQL($sql, $id, $default, $required, [], $width);
+  }
+  
 }
 
 
