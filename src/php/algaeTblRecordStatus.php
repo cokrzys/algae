@@ -23,6 +23,10 @@ class algaeTblRecordStatus extends algaeTblBase
   public $sort_order;
   public $description;
   
+  const ACTIVE = 'Active';
+  const INACTIVE = 'InActive';
+  const ACTIVE_AND_INACTIVE = '%Active%';
+  
   /**
    * Constructor.
    */
@@ -61,6 +65,22 @@ class algaeTblRecordStatus extends algaeTblBase
   // --------------------------------------------------------------------------
   {
     algaeTable::writeTwoColumns('Status', algaeCore::getColorBlock($this->html_color, True, $this->name), False);
+  }
+  
+  /**
+   * Get a record status filter.
+   * 
+   * @param string $type algaeTblRecordStatus::ACTIVE, algaeTblRecordStatus::INACTIVE, 
+   *                     algaeTblRecordStatus::ACTIVE_AND_INACTIVE.
+   * @param string $column Column filter applies to, default record_status_rowid_fk.
+   * @return string Filter like 
+   * " record_status_rowid_fk IN (SELECT rowid FROM ref.record_status WHERE name IN ('Active')) "
+   */
+  public static function getFilter($type, $column = 'record_status_rowid_fk')
+  // --------------------------------------------------------------------------
+  {
+    $rs = new algaeTblRecordStatus();
+    return " $column IN (SELECT rowid FROM $rs->table_name WHERE name IN ('" . $type . "')) ";
   }
   
   /**
