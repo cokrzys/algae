@@ -55,6 +55,15 @@ class algaeTblRecordStatus extends algaeTblBase
   }
   
   /**
+   * Write status and color code to a two column table.
+   */
+  public function writeAsTwoColumns()
+  // --------------------------------------------------------------------------
+  {
+    algaeTable::writeTwoColumns('Status', algaeCore::getColorBlock($this->html_color, True, $this->name), False);
+  }
+  
+  /**
    */
   public function set_rowid_for_active()
   // --------------------------------------------------------------------------

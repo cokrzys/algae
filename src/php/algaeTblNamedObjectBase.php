@@ -151,7 +151,7 @@ class algaeTblNamedObjectBase extends algaeTblBase
     algaeTable::writeTwoColumns('Name', '<b>' . $this->name . '</b>', False);
     $this->addDerivedFieldsToOverallDetails();
     algaeTable::writeTwoColumns('Description', algaeCore::getStringWithLinks($this->description), False);
-    algaeTable::writeTwoColumns('Status', algaeCore::getColorBlock($this->record_status->html_color, True, $this->record_status->name), False);
+    $this->record_status->writeAsTwoColumns();
     algaeTable::writeTwoColumns('Added', $this->timestamp_loaded_utc);
     algaeTable::writeTwoColumns('Modified', $this->timestamp_modified_utc);
     algaeTable::writeTwoColumns('Rowid', $this->rowid);
