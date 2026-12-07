@@ -355,6 +355,31 @@ class algaeMap
     $this->writeLine('COMPOSITE');
     $this->writeLine('OPACITY ' . $opacity); // make this smaller for more transparency
     $this->writeLine('END');
+    
+    $this->writeLine('CLASS');
+    $this->writeLine('EXPRESSION ([pixel] >= 0.75)');
+    $this->writeLine('STYLE');
+    $this->writeLine('COLOR 255 0 0');
+    $this->writeLine('END');
+    $this->writeLine('END');
+    
+    $this->writeLine('CLASS');
+    $this->writeLine('EXPRESSION ([pixel] >= 0.65 AND [pixel] < 0.75)');
+    $this->writeLine('STYLE');
+    $this->writeLine('COLOR 0 255 0');
+    $this->writeLine('END');
+    $this->writeLine('END');
+    
+    $this->writeLine('CLASS');
+    $this->writeLine('EXPRESSION ([pixel] >= 0.25 AND [pixel] < 0.65)');
+    $this->writeLine('STYLE');
+    $this->writeLine('COLORRANGE 255 255 255 93 76 62');
+    $this->writeLine('DATARANGE 0.25 0.65');
+    $this->writeLine('RANGEITEM "pixel"');
+    $this->writeLine('END');
+    $this->writeLine('END');
+    
+    
     $this->writeLine('TYPE RASTER');
     $this->writeLine('END # Raster Layer');
   }
