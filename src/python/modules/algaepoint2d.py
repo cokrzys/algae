@@ -1,6 +1,6 @@
 """
 
-  algae framework | 2D point class.
+  algae framework | 2D point.
   
   @author    Brian Krzys (brian.krzys@rtspatial.com)
   @copyright (c) 2026 RTSpatial Ltd.
