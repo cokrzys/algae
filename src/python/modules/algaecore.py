@@ -11,6 +11,7 @@
 
 import math
 import random
+import string
 
 class algaeCore():
 	
@@ -43,7 +44,7 @@ class algaeCore():
 	#-------------------------------------------------------------------------------
 		"""
 		Simple linear interpolation between two points.
-		------------------------------------------------------------------------
+		----------------------------------------------------------------------------
 		@param float val Value in original units to interpolate into new units.
 		@param float minOrig Minimum scale value in original units.
 		@param float maxOrig Maximum scale value in original units.
@@ -73,7 +74,7 @@ class algaeCore():
 		"""
 		Pretty print an instance of a class using recursion.
 		* From: https://stackoverflow.com/questions/51753937/python-pretty-print-nested-objects
-		------------------------------------------------------------------------
+		----------------------------------------------------------------------------
 		:param clas: Class instance.
 		:param indent: Starting indentation 0 default and if not specified.
 		:return:
@@ -95,7 +96,7 @@ class algaeCore():
 		* The rowid is left padded with zeros before splitting into parts.
 		* For example the rowid 2789 split into two levels is 002 789.
 		* https://stackoverflow.com/questions/9475241/split-string-every-nth-character
-		------------------------------------------------------------------------
+		----------------------------------------------------------------------------
 		@param integer rowid Rowid to split, integer and not zero padded.
 		@param integer num_levels Number of three digit levels to split across.
 		@return array Array of split parts.
@@ -110,7 +111,7 @@ class algaeCore():
 		"""
 		Split and concatenate a rowid into a string for use in a hierarchical directory structure or filename.
 		* For example the rowid 2789 across two levels would be '002/789'.
-		------------------------------------------------------------------------
+		----------------------------------------------------------------------------
 		@param integer rowid Rowid to split, integer and not zero padded.
 		@param integer num_levels Number of three digit levels to split across.
 		@param string separator Separator to add between parts, backspace by default.
@@ -132,7 +133,7 @@ class algaeCore():
 		"""
 		Get a path for use in a hierarchical directory structure from a rowid.
 		* For example the rowid 2789 across two levels would be '002/789'.
-		------------------------------------------------------------------------
+		----------------------------------------------------------------------------
 		@param integer rowid Rowid to split, integer and not zero padded.
 		@param integer num_levels Number of three digit levels to split across.
 		@return string|NULL String for use in a directory structure.
@@ -145,6 +146,23 @@ class algaeCore():
 		"""
 		"""
 		return algaeCore.get_concatenated_parts_from_rowid(rowid, num_levels, '_')
+	
+	@staticmethod
+	def get_valid_filename(s):
+	#------------------------------------------------------------------------------
+		"""
+		Get a valid filename from a string.
+		---------------------------------------------------------------------------
+		@param string s Input string.
+		@return string Valid filename to work across multiple operating systems.
+		"""
+		valid_chars = "-_.() %s%s" % (string.ascii_letters, string.digits)
+		filename = ''.join(c for c in s if c in valid_chars)
+		filename = filename.replace(' ', '_')
+		filename = filename.replace('__', '_')
+		filename = filename.lower()
+		filename = filename.strip('_')
+		return filename
 	
 	
 	

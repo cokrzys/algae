@@ -95,6 +95,18 @@ class algaeLineString2D():
             if normalize and azimuth > 180.0:
                 azimuth = azimuth - 180.0
         return azimuth
+    
+    def azimuth_p1_pn(self, normalize = False):
+    #------------------------------------------------------------------------------
+        """
+        Get the azimuth from the first point in a linestring to the last.
+        Set normalize true to normalize from 0-180.
+        """
+        if self.point_list == None or len(self.point_list) <= 1: return None
+        azimuth = self.point_list[0].azimuth(self.point_list[-1])
+        if normalize and azimuth > 180.0:
+            azimuth = azimuth - 180.0
+        return azimuth
 
     def sinuosity(self):
     #------------------------------------------------------------------------------
