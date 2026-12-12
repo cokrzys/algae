@@ -357,27 +357,66 @@ class algaeMap
     $this->writeLine('END');
     
     $this->writeLine('CLASS');
-    $this->writeLine('EXPRESSION ([pixel] >= 0.75)');
+    $this->writeLine('EXPRESSION ([pixel] >= 0.95)');
     $this->writeLine('STYLE');
-    $this->writeLine('COLOR 255 0 0');
+    $this->writeLine('COLOR 235 19 19');
+    $this->writeLine('END');
+    $this->writeLine('END');
+    
+    $this->writeLine('CLASS');
+    $this->writeLine('EXPRESSION ([pixel] >= 0.85 AND [pixel] < 0.95)');
+    $this->writeLine('STYLE');
+    $this->writeLine('COLOR 235 94 19');
+    $this->writeLine('END');
+    $this->writeLine('END');
+    
+    $this->writeLine('CLASS');
+    $this->writeLine('EXPRESSION ([pixel] >= 0.75 AND [pixel] < 0.85)');
+    $this->writeLine('STYLE');
+    $this->writeLine('COLOR 235 169 19');
     $this->writeLine('END');
     $this->writeLine('END');
     
     $this->writeLine('CLASS');
     $this->writeLine('EXPRESSION ([pixel] >= 0.65 AND [pixel] < 0.75)');
     $this->writeLine('STYLE');
-    $this->writeLine('COLOR 0 255 0');
+    $this->writeLine('COLOR 227 235 19');
     $this->writeLine('END');
     $this->writeLine('END');
     
     $this->writeLine('CLASS');
-    $this->writeLine('EXPRESSION ([pixel] >= 0.25 AND [pixel] < 0.65)');
+    $this->writeLine('EXPRESSION ([pixel] >= 0.55 AND [pixel] < 0.65)');
     $this->writeLine('STYLE');
-    $this->writeLine('COLORRANGE 255 255 255 93 76 62');
-    $this->writeLine('DATARANGE 0.25 0.65');
-    $this->writeLine('RANGEITEM "pixel"');
+    $this->writeLine('COLOR 152 235 19');
     $this->writeLine('END');
     $this->writeLine('END');
+    
+//     $this->writeLine('CLASS');
+//     $this->writeLine('EXPRESSION ([pixel] >= 0.25 AND [pixel] < 0.65)');
+//     $this->writeLine('STYLE');
+//     $this->writeLine('COLORRANGE 255 255 255 93 76 62');
+//     $this->writeLine('DATARANGE 0.25 0.65');
+//     $this->writeLine('RANGEITEM "pixel"');
+//     $this->writeLine('END');
+//     $this->writeLine('END');
+    
+    #
+    # Palette file to color classified data in a standard way.
+    #
+    # code,red,green,blue,description
+    #
+//     0,240,240,240,Zero
+//     1,255,247,236,Bin 1
+//     2,240,219,209,Bin 2
+//     3,226,192,183,Bin 3
+//     4,212,164,157,Bin 4
+//     5,198,137,131,Bin 5
+//     6,183,109,104,Bin 6
+//     7,169,82,78,Bin 7
+//     8,155,54,52,Bin 8
+//     9,141,27,26,Bin 9
+//     10,127,0,0,Bin 10
+//     255,0,0,0,NoData
     
     
     $this->writeLine('TYPE RASTER');
