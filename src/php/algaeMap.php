@@ -331,7 +331,7 @@ class algaeMap
    * @param integer $srid_fk
    * @param number $opacity Default 75, smaller for more transparency, larger for less.
    */
-  public function addRasterLayer($filename, $wmsLayerName, $title, $zIndex, $srid_fk, $opacity = 75)
+  public function addRasterLayer($filename, $wmsLayerName, $title, $zIndex, $srid_fk, $opacity = 75, $style = null)
   // --------------------------------------------------------------------------
   {
     // $l = new algaeMapLayer($wmsLayerName);
@@ -356,6 +356,19 @@ class algaeMap
     $this->writeLine('OPACITY ' . $opacity); // make this smaller for more transparency
     $this->writeLine('END');
     
+    if ($style != null)
+    {
+      foreach ($style as $row)
+      {
+        $this->writeLine($row);
+      }
+    }
+    
+    // $this->writeLine('CLASS EXPRESSION ([pixel] >= 0.500 AND [pixel] <0.571) STYLE COLOR "#433A8C" END END');
+    // $this->writeLine('CLASS EXPRESSION ([pixel] >= 0.571 AND [pixel] <0.643) STYLE COLOR "#5D9D9A" END END');
+    // $this->writeLine('CLASS EXPRESSION ([pixel] >= 0.643 AND [pixel] <0.714) STYLE COLOR "#BEE196" END END');
+    
+    /**
     $this->writeLine('CLASS');
     $this->writeLine('EXPRESSION ([pixel] >= 0.95)');
     $this->writeLine('STYLE');
@@ -390,6 +403,7 @@ class algaeMap
     $this->writeLine('COLOR 152 235 19');
     $this->writeLine('END');
     $this->writeLine('END');
+    */
     
 //     $this->writeLine('CLASS');
 //     $this->writeLine('EXPRESSION ([pixel] >= 0.25 AND [pixel] < 0.65)');
