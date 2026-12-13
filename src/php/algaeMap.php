@@ -342,6 +342,7 @@ class algaeMap
     $this->writeLine("");
     $this->writeLine("LAYER");
     $this->writeLine('NAME "' . $title . '"');
+    $this->writeLine('TYPE RASTER');
     $this->writeLine('METADATA');
     $this->writeLine('"wms_title" "' . $wmsLayerName . '"');
     $this->writeLine('"wms_enable_request" "*"');
@@ -376,6 +377,7 @@ class algaeMap
     $this->writeLine('END');
     $this->writeLine('END');
     
+    
     $this->writeLine('CLASS');
     $this->writeLine('EXPRESSION ([pixel] >= 0.85 AND [pixel] < 0.95)');
     $this->writeLine('STYLE');
@@ -403,7 +405,9 @@ class algaeMap
     $this->writeLine('COLOR 152 235 19');
     $this->writeLine('END');
     $this->writeLine('END');
+    
     */
+
     
 //     $this->writeLine('CLASS');
 //     $this->writeLine('EXPRESSION ([pixel] >= 0.25 AND [pixel] < 0.65)');
@@ -433,7 +437,6 @@ class algaeMap
 //     255,0,0,0,NoData
     
     
-    $this->writeLine('TYPE RASTER');
     $this->writeLine('END # Raster Layer');
   }
   
