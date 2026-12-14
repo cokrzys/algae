@@ -326,7 +326,14 @@ class algaeTblNamedObjectBase extends algaeTblBase
           }
           else
           {
-            algaeApp::errorMessage('Problem adding ' . $this->name . '.');
+            algaeApp::errorMessage('Problem inserting ' . $this->name . '.');
+            echo 'INSERT SQL = ', $this->get_insert_sql(), '<p />';
+            $data = $this->get_insert_data();
+            foreach ($data as $key=>$val)
+            {
+              echo $key, ' = ', $val, '<p />';
+            }
+            
           }
         }
       }
