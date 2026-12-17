@@ -58,8 +58,11 @@ class algaeApp():
     #------------------------------------------------------------------------------
         """
         Print an error message.
+        Automatically adds a period at the end if not there.
         """
-        print('ERROR: ' + str)
+        period = '';
+        if not str.endswith('.'): period = '.'
+        print('ERROR: ' + str + period)
     
     @staticmethod
     def print_to_string(*args, **kwargs):
