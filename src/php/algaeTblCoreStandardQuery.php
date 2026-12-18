@@ -112,8 +112,8 @@ class algaeTblCoreStandardQuery extends algaeTblNamedObjectBase
     // ----- application
     //
     $sql = "SELECT DISTINCT(application) FROM $this->table_name ORDER BY 1";
-    algaeTable::writeTwoColumns('Application', algaeForm::selectWithSQL($sql, $this->get_control_id('application'),
-      $this->application, false, [], 400), False);
+    algaeTable::writeTwoColumns('Application', algaeForm::inputTextWithSelection($this->get_control_id('application'),
+      $this->application, $sql, 50), False);
     //
     // ----- prototype
     //
