@@ -436,6 +436,11 @@ class algaeTblCoreStandardQuery extends algaeTblNamedObjectBase
   // --------------------------------------------------------------------------
   {
     $o = new algaeTblCoreStandardQuery();
+    if (is_numeric($default))
+    {
+      $o->read_row_from_database_with_rowid($default);
+      $default = $o->name;
+    }
     $sql = "SELECT name, rowid FROM $o->table_name WHERE application = '" . $application . "' ORDER BY 1";
     return algaeForm::selectWithSQL($sql, $id, $default, $required, [], $width);
   }

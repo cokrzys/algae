@@ -69,7 +69,7 @@ class algaeCore
   public static function toHtml($str)
   // --------------------------------------------------------------------------
   {
-    return htmlspecialchars($str);
+    return htmlspecialchars($str, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
   }
   
   /**

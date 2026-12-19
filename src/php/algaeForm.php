@@ -353,7 +353,7 @@ class algaeForm
       //
       // ----- create the select control and add choices
       //
-      $html = '<select name="' . $id . '" id="' . $id . '">';
+      $html = '<select name="' . $id . '" id="' . $id . '"';
       if ($required)
       {
         $html .= ' required="required"';
