@@ -30,3 +30,13 @@ https://rtspatial.com/cgi-bin/mapserv
 
 ## MapServer Configuration File
 
+## Fonts
+
+```shell
+sudo apt-get install ttf-mscorefonts-installer
+
+sudo fc-cache -fv
+
+sudo ls /usr/share/fonts
+```
+
