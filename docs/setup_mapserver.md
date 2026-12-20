@@ -31,12 +31,18 @@ https://rtspatial.com/cgi-bin/mapserv
 ## MapServer Configuration File
 
 ## Fonts
+algae includes a FONTSET file that references the Microsoft Core Fonts installed per below.
 
 ```shell
+# install fonts
 sudo apt-get install ttf-mscorefonts-installer
 
+# rebuild cache
 sudo fc-cache -fv
 
+# check where fonts are installed
 sudo ls /usr/share/fonts
 ```
+
+See also [How to Install Microsoft Fonts on Ubuntu 26.04, 24.04 and 22.04](https://linuxcapable.com/how-to-install-microsoft-fonts-on-ubuntu-linux/)
 
