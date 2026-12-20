@@ -31,7 +31,7 @@ https://rtspatial.com/cgi-bin/mapserv
 ## MapServer Configuration File
 
 ## Fonts
-algae includes a FONTSET file that references the Microsoft Core Fonts installed per below.  The FONTSET file ```fonts.txt``` is installed by default in ```/var/www/html/algae/mapserver```
+algae includes a FONTSET file that references the Microsoft Core Fonts installed per below.  The FONTSET file ```fonts.txt``` is installed by default in ```/var/www/html/algae/mapserver```.
 
 ```shell
 # install fonts
