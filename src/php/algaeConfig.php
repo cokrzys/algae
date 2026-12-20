@@ -42,6 +42,8 @@ class algaeConfig
   public $menu_separator;
   public $app_folder;
   public $max_app_shortcuts;
+  public $mapserver_error_file;
+  public $mapserver_fontset_file;
   
   public $dex_json;   // data exchange configuration
   public $wm_json;    // web manifest, files to load
@@ -90,6 +92,7 @@ class algaeConfig
     
     $this->session_maps_folder = '/var/www/html/algae/smaps/';
     $this->mapserver_error_file = '/var/www/html/algae/smaps/mapserver_errors.log';
+    $this->mapserver_fontset_file = '/var/www/html/algae/mapserver/fonts.txt';
     
     // $this->postGISConnectionFile = '/usr/data/algae/connection.map';
     

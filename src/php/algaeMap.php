@@ -97,6 +97,7 @@ class algaeMap
     $this->writeLine("MAP");
     $this->writeLine("");
     $this->writeLine('CONFIG MS_ERRORFILE "' . $app->config->mapserver_error_file . '"');
+    $this->writeLine('FONTSET "' . $app->config->mapserver_fontset_file . '"');
     $this->writeLine("");
     $this->writeLine('NAME "algaeMap"');
     //

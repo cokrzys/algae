@@ -108,17 +108,19 @@ class algaeMapLayerPostGIS extends algaeMapLayer
 	  if ($this->labelitem != null)
 	  {
 	    $this->writeLine($mapFile, 'LABEL');
-	    $this->writeLine($mapFile, 'COLOR 132 31 31');
-	    $this->writeLine($mapFile, 'SHADOWCOLOR 218 218 218');
-	    $this->writeLine($mapFile, 'SHADOWSIZE 2 2');
+	    $this->writeLine($mapFile, 'COLOR 0 0 0');
+	    $this->writeLine($mapFile, 'OUTLINECOLOR 255 255 255');
+	    $this->writeLine($mapFile, 'OUTLINEWIDTH 3');
+	    # $this->writeLine($mapFile, 'SHADOWSIZE 3 3');
 	    $this->writeLine($mapFile, 'TYPE TRUETYPE');
 	    $this->writeLine($mapFile, 'FONT arial');
 	    $this->writeLine($mapFile, 'SIZE 12');
-	    $this->writeLine($mapFile, 'ANTIALIAS TRUE');
-	    $this->writeLine($mapFile, 'POSITION CL');
-	    $this->writeLine($mapFile, 'PARTIALS FALSE');
-	    $this->writeLine($mapFile, 'MINDISTANCE 300');
-	    $this->writeLine($mapFile, 'BUFFER 4');
+	    # $this->writeLine($mapFile, 'ANTIALIAS TRUE');
+	    $this->writeLine($mapFile, 'POSITION AUTO');
+	    # $this->writeLine($mapFile, 'PARTIALS FALSE');
+	    # $this->writeLine($mapFile, 'MINDISTANCE 300');
+	    $this->writeLine($mapFile, 'FORCE TRUE');
+	    $this->writeLine($mapFile, 'BUFFER 8');
 	    $this->writeLine($mapFile, 'END # end of label');
 	  }
 	  
