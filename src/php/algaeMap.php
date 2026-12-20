@@ -341,7 +341,7 @@ class algaeMap
     
     $this->writeLine("");
     $this->writeLine("LAYER");
-    $this->writeLine('NAME "' . $title . '"');
+    $this->writeLine('NAME "' . $wmsLayerName . '"');
     $this->writeLine('TYPE RASTER');
     $this->writeLine('METADATA');
     $this->writeLine('"wms_title" "' . $wmsLayerName . '"');

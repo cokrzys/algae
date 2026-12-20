@@ -16,6 +16,8 @@ class algaeMapLayerPostGIS extends algaeMapLayer
 	
 	public $connection_file;
 	public $sql;
+	public $style;
+	public $labelitem;
 	
 	/**
 	 * Constructor with basic info.
@@ -35,6 +37,8 @@ class algaeMapLayerPostGIS extends algaeMapLayer
 	  parent::init();
 	  $this->connection_file = null;
 	  $this->sql = '';
+	  $this->style = array();
+	  $this->labelitem = null;
 	}
 	
 	/**
@@ -76,14 +80,49 @@ class algaeMapLayerPostGIS extends algaeMapLayer
 	// --------------------------------------------------------------------------
 	{
 	  $this->writeLine($mapFile, 'TYPE POINT');
+	  if ($this->labelitem != null)
+	  {
+	    $this->writeLine($mapFile, 'LABELITEM "' . $this->labelitem . '"');
+	  }
 	  $this->writeLine($mapFile, 'CLASS');
 	  $this->writeLine($mapFile, 'STYLE');
-	  $this->writeLine($mapFile, 'SYMBOL "circle"');
-	  $this->writeLine($mapFile, 'SIZE 3');
-	  # $this->writeLine($mapFile, 'COLOR 145 3 3 # dark red');
-	  $this->writeLine($mapFile, 'OUTLINECOLOR 0 0 0 # black');
-	  $this->writeLine($mapFile, 'OUTLINECOLOR 25 25 25');
+	  
+	  if (count($this->style) == 0)
+	  {
+  	  $this->writeLine($mapFile, 'SYMBOL "circle"');
+  	  $this->writeLine($mapFile, 'SIZE 3');
+  	  # $this->writeLine($mapFile, 'COLOR 145 3 3 # dark red');
+  	  $this->writeLine($mapFile, 'OUTLINECOLOR 0 0 0 # black');
+  	  # $this->writeLine($mapFile, 'OUTLINECOLOR 25 25 25');
+	  }
+	  else 
+	  {
+	    foreach ($this->style as $line)
+	    {
+	      $this->writeLine($mapFile, $line);
+	    }
+	  }
+	  
 	  $this->writeLine($mapFile, 'END # style');
+	  
+	  if ($this->labelitem != null)
+	  {
+	    $this->writeLine($mapFile, 'LABEL');
+	    $this->writeLine($mapFile, 'COLOR 132 31 31');
+	    $this->writeLine($mapFile, 'SHADOWCOLOR 218 218 218');
+	    $this->writeLine($mapFile, 'SHADOWSIZE 2 2');
+	    $this->writeLine($mapFile, 'TYPE TRUETYPE');
+	    $this->writeLine($mapFile, 'FONT arial');
+	    $this->writeLine($mapFile, 'SIZE 12');
+	    $this->writeLine($mapFile, 'ANTIALIAS TRUE');
+	    $this->writeLine($mapFile, 'POSITION CL');
+	    $this->writeLine($mapFile, 'PARTIALS FALSE');
+	    $this->writeLine($mapFile, 'MINDISTANCE 300');
+	    $this->writeLine($mapFile, 'BUFFER 4');
+	    $this->writeLine($mapFile, 'END # end of label');
+	  }
+	  
+	  
 	  $this->writeLine($mapFile, 'END # class');
 	}
 	
