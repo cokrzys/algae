@@ -82,6 +82,9 @@ class algaeConfig
     $this->default_page = '/algae/home.php';
     $this->download_page = '/algae/download_file.php';
     
+    $this->algae_base_page = 'abp.php';
+    $this->app_base_page = 'appbp.php';
+    
     $this->tablesorter_theme = 'algae';
     $this->show_query_link = False;
     $this->footer_message = '&copy; 2020-' . date("Y") . ' <a href="https://www.rtspatial.com">RTSpatial Ltd</a>';

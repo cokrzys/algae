@@ -38,6 +38,7 @@ class algaeApp
     require_once 'algaeAdmin.php';
     require_once 'algaeFile.php';
     require_once 'algaeDB.php';
+    require_once 'algaePage.php';
     require_once 'algaeTable.php';
     require_once 'algaeForm.php';
     require_once 'algaeQueryTool.php';

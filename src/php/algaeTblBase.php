@@ -125,7 +125,7 @@ class algaeTblBase
   {
     $errors = 0;
     $this->checkVariable($this->table_name, 'table_name', $errors);
-    $this->checkVariable($this->homepage, 'homepage', $errors);
+    // $this->checkVariable($this->homepage, 'homepage', $errors);  obsolete, does not need to be set for automatic home pages
     return $errors;
   }
   
@@ -466,8 +466,8 @@ class algaeTblBase
   public function getHomepageLink($label = null, $role = algaeAccess::ROLE_READ, $new_page = False, $title = null, $include_color = False)
   // --------------------------------------------------------------------------
   {
-    if ($this->homepage != null)
-    {
+    // if ($this->homepage != null) TODO: remove once automatic page support is fully implemented
+    // {
       $color_block = '';
       global $app;
       if ( (property_exists($this, 'name')) && ($label == null) )
@@ -478,9 +478,19 @@ class algaeTblBase
       {
         $color_block = algaeCore::getColorBlock($this->html_color, False) . '&nbsp;&nbsp;';
       }
-      return $color_block . $app->getPageLink($app->getURLBase() . $this->homepage . '?rowid=' . $this->rowid, $label, $role, $app->config->app_name, '', $new_page, $title);
-    }
-    return '';
+      
+      //
+      // ----- automatic page setup added Dec 2026
+      //
+      $p = algaePage::getPage($this, algaePage::HOMEPAGE, $this->rowid);
+      if ($this->homepage != null)
+      {
+        $p =  $this->homepage . '?rowid=' . $this->rowid;
+      }
+      
+      return $color_block . $app->getPageLink($app->getURLBase() . $p, $label, $role, $app->config->app_name, '', $new_page, $title);
+    // }
+    // return '';
   }
   
   /**
