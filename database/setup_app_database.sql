@@ -24,6 +24,7 @@
   2026.10.13 | Made core.report a standard named object style table.
   2026.10.18 | Changed default colors for Active and InActive.
   2026.12.05 | Added html_color and application columns to core.standard_query.
+  2026.12.27 | Added algae_numeric_stats() function.
 
 */
 
@@ -36,7 +37,7 @@ SET client_min_messages TO WARNING;
 -- function to get the version
 --
 CREATE OR REPLACE FUNCTION algae_app_database_version() RETURNS varchar LANGUAGE SQL AS
-  $$ SELECT CAST('2026.12.05' AS VARCHAR); $$;
+  $$ SELECT CAST('2026.12.27' AS VARCHAR); $$;
 
 --
 -- function to keep the last modified date updated automatically
@@ -122,7 +123,46 @@ EXCEPTION WHEN others THEN
 END;
 $$
 STRICT
-LANGUAGE plpgsql IMMUTABLE; 
+LANGUAGE plpgsql IMMUTABLE;
+
+--
+-- Basic stats for all numeric columns in a table.
+--
+CREATE OR REPLACE FUNCTION algae_numeric_stats(_tbl regclass) RETURNS TABLE 
+(
+  column_name VARCHAR,
+  non_null_count BIGINT,
+  distinct_count BIGINT,
+  minimum NUMERIC,
+  maximum NUMERIC,
+  mean NUMERIC,
+  stddev NUMERIC,
+  median NUMERIC
+)
+AS $$
+BEGIN
+  RETURN QUERY
+  EXECUTE FORMAT('SELECT e.key::VARCHAR AS column_name,
+         count(e.value)::BIGINT AS non_null_count,
+         count(DISTINCT e.value::numeric)::BIGINT AS distinct_count,
+         min(e.value::numeric) AS minimum,
+         max(e.value::numeric) AS maximum,
+         avg(e.value::numeric) AS mean,
+         stddev_samp(e.value::numeric) AS stddev,
+         percentile_disc(0.5) WITHIN GROUP (ORDER BY e.value::numeric) AS median
+  FROM %s AS t
+  CROSS JOIN LATERAL jsonb_each_text(to_jsonb(t)) AS e(key, value)
+  JOIN pg_attribute AS a
+    ON a.attrelid = ''%s''::regclass
+    AND a.attname = e.key
+    AND a.attnum > 0
+    AND NOT a.attisdropped
+  JOIN pg_type AS ty ON ty.oid = a.atttypid
+  WHERE ty.typcategory = ''N''
+  GROUP BY e.key
+  ORDER BY e.key', _tbl, _tbl);
+END; $$ 
+LANGUAGE 'plpgsql';
 
 --
 -- schema logic
