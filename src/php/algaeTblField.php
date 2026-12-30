@@ -336,6 +336,14 @@ class algaeTblField extends algaeTblReferenceBase
             FROM $this->table_name INNER JOIN ref.field_type ON $this->table_name.field_type_rowid_fk = ref.field_type.rowid";
     $sql .= " WHERE ref.field_type.name $1 ORDER BY $this->table_name.name";
     $sql = str_replace('$1', $types, $sql);
+    
+    // TODO: This will not work for field names that are numeric, but ok for now.
+    if (is_numeric($default))
+    {
+      $this->read_row_from_database_with_rowid($default);
+      $default = $this->name;
+    }
+    
     return algaeForm::selectWithSQL($sql, $id, $default, $required, $attributes);
   }
   
