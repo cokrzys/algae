@@ -289,7 +289,7 @@ class algaeTblNamedObjectBase extends algaeTblBase
         //
         //
         //
-        if (isset($_REQUEST['rowid']))
+        if ( (isset($_REQUEST['rowid'])) && (! isset($_REQUEST['copy'])) )
         {
           # echo 'DEBUG: ', $this->get_update_sql(), '<p />';
           if ($this->update())

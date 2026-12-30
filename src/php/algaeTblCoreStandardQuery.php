@@ -39,6 +39,7 @@ class algaeTblCoreStandardQuery extends algaeTblNamedObjectBase
     $this->deletepage = 'delete_standard_query.php';
     $this->homepage = 'standard_query.php';
     $this->itemName = 'Standard Query';
+    $this->canCopy = True;
     $this->sql = null;
     $this->prototype = null;
     $this->application = null;
@@ -94,6 +95,17 @@ class algaeTblCoreStandardQuery extends algaeTblNamedObjectBase
     //
     echo '<div id="overview_tab">';
     $f->startForm(algaeForm::getDefaultToken($this));
+    
+    if (isset($_REQUEST['rowid']))
+    {
+      $this->read_row_from_database_with_rowid($_REQUEST['rowid']);
+      if ( (isset($_REQUEST['copy'])) && ($_REQUEST['copy'] == 'True') )
+      {
+        $this->rowid = null;
+        $this->name .= ' (copy)';
+      }
+    }
+    
     if ($this->rowid > 0)
     {
       echo '<input type="hidden" name="rowid" value="', $this->rowid, '" />';
