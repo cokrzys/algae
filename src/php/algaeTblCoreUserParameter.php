@@ -62,7 +62,18 @@ class algaeTblCoreUserParameter extends algaeTblBase
     {
       return $o->write();
     }
+    else 
+    {
+      $o->delete();
+    }
     return False;
+  }
+  
+  public function delete()
+  // --------------------------------------------------------------------------
+  {
+    $sql = "DELETE FROM $this->table_name WHERE app_user_rowid_fk = $1 AND name = $2";
+    return algaeDB::executeQuery($sql, array($this->app_user->rowid, $this->name));
   }
   
 }

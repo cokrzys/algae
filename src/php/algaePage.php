@@ -19,6 +19,7 @@ class algaePage
   const HOMEPAGE = 'h';
   const EDITPAGE = 'e';
   const REPORTPAGE = 'r';
+  const GRAPHPAGE = 'g';
   
   const CLASSTAG = 'c';
   const PAGETYPETAG = 'p';
@@ -39,7 +40,17 @@ class algaePage
   {
     global $app;
     $p = $app->config->app_base_page; 
-    $p .= '?' . algaePage::CLASSTAG . '=' . get_class($class);;
+    
+    $class_name = null;
+    if (gettype($class) == 'object')
+    {
+      $class_name = get_class($class);
+    }
+    else 
+    {
+      $class_name = $class;
+    }
+    $p .= '?' . algaePage::CLASSTAG . '=' . $class_name;
     $p .= '&' . algaePage::PAGETYPETAG . '=' . $type;
     if ($rowid != null)
     {
@@ -48,7 +59,7 @@ class algaePage
     return $p;
   }
   
-  protected function start($title, $role)
+  protected function checkRights($role)
   // --------------------------------------------------------------------------
   {
     global $app;
@@ -58,9 +69,12 @@ class algaePage
     algaeAccess::isLoggedIn();
     $app->readRoles();
     $app->isSufficientRights($role, $app->config->app_name);
-    //
-    //
-    //
+  }
+  
+  protected function start($title)
+  // --------------------------------------------------------------------------
+  {
+    global $app;
     $app->startPage($title);
     $app->showHeader($title);
   }
@@ -81,8 +95,18 @@ class algaePage
     //
     if ( (isset($_REQUEST[algaePage::CLASSTAG])) && (isset($_REQUEST[algaePage::PAGETYPETAG])) )
     {
+      require_once $_REQUEST[algaePage::CLASSTAG] . '.php';
       if (class_exists($_REQUEST[algaePage::CLASSTAG]))
       {
+        //
+        // ----- check rights
+        //       needs to be done before page object is created as constructor might need rights
+        //       for example to read default parameters
+        //
+        $this->checkRights(algaeAccess::ROLE_READ);  // TODO: make variable
+        //
+        // ----- create object
+        //
         $o = new $_REQUEST[algaePage::CLASSTAG]();
         if (isset($o))
         {
@@ -92,8 +116,14 @@ class algaePage
           //
           if ($page_type == algaePage::HOMEPAGE)
           {
-            $this->start($o->itemName, algaeAccess::ROLE_READ);
+            $this->start($o->itemName);
             $o->showHomepage();
+            $this->end();
+          }
+          elseif ($page_type == algaePage::GRAPHPAGE)
+          {
+            $this->start($o->itemName);
+            $o->showGraphAndData();
             $this->end();
           }
           else 

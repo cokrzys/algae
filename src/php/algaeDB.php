@@ -71,7 +71,9 @@ class algaeDB
   public static function cleanInput($str)
   // --------------------------------------------------------------------------
   {
-    return trim(pg_escape_string(utf8_encode($str)));
+    return trim(utf8_encode($str));
+    # causes single quotes to be doubled
+    # return trim(pg_escape_string(utf8_encode($str)));
   }
   
   /**
